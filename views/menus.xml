@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Root Menu ─── -->
+    <menuitem id="menu_student_root"
+              name="EduTrack"
+              sequence="50"
+              web_icon="student_management,static/description/icon.png"/>
+
+    <!-- ─── Main Sections ─── -->
+    <menuitem id="menu_student_main"
+              name="Students"
+              parent="menu_student_root"
+              sequence="10"/>
+
+    <menuitem id="menu_student_config"
+              name="Configuration"
+              parent="menu_student_root"
+              sequence="99"/>
+
+    <!-- ─── Students ─── -->
+    <menuitem id="menu_student_list"
+              name="All Students"
+              parent="menu_student_main"
+              action="action_student_student"
+              sequence="10"/>
+
+    <!-- ─── Configuration ─── -->
+    <menuitem id="menu_student_university"
+              name="Universities"
+              parent="menu_student_config"
+              action="action_student_university"
+              sequence="10"/>
+
+    <menuitem id="menu_student_skill"
+              name="Skills"
+              parent="menu_student_config"
+              action="action_student_skill"
+              sequence="20"/>
+
+    <menuitem id="menu_student_skill_category"
+              name="Skill Categories"
+              parent="menu_student_config"
+              action="action_student_skill_category"
+              sequence="30"/>
+
+</odoo>

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─── Student Form View ─── -->
+    <record id="view_student_form" model="ir.ui.view">
+        <field name="name">student.student.form</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_enroll" type="object" string="Enroll"
+                            class="oe_highlight"
+                            invisible="state != 'draft'"/>
+                    <button name="action_graduate" type="object" string="Mark as Graduated"
+                            class="oe_highlight"
+                            invisible="state != 'enrolled'"/>
+                    <button name="action_suspend" type="object" string="Suspend"
+                            invisible="state not in ('enrolled', 'draft')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('suspended', 'graduated')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,enrolled,graduated"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-code" type="object"
+                                name="action_open_skills">
+                            <field name="skill_count" widget="statinfo" string="Skills"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-users" type="object"
+                                name="action_open_contacts">
+                            <field name="contact_count" widget="statinfo"
+                                   string="Contacts"/>
+                        </button>
+                    </div>
+                    <field name="image" widget="image"
+                           class="oe_avatar" options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <label for="student_id" string="Student ID"/>
+                        <h4 class="text-muted">
+                            <field name="student_id" readonly="1"/>
+                        </h4>
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Full Name"/>
+                        </h1>
+                    </div>
+                    <notebook>
+                        <page string="Personal Info" name="personal">
+                            <group>
+                                <group string="Personal Details">
+                                    <field name="date_of_birth"/>
+                                    <field name="age" readonly="1"/>
+                                    <field name="gender"/>
+                                    <field name="nationality_id"/>
+                                </group>
+                                <group string="Contact Details">
+                                    <field name="email" widget="email"/>
+                                    <field name="phone" widget="phone"/>
+                                    <field name="address"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Academic Info" name="academic">
+                            <group>
+                                <group string="Institution">
+                                    <field name="university_id"/>
+                                    <field name="major"/>
+                                </group>
+                                <group string="Enrollment">
+                                    <field name="enrollment_date"/>
+                                    <field name="graduation_date"/>
+                                    <field name="gpa"/>
+                                </group>
+                            </group>
+                            <separator string="Skills"/>
+                            <field name="skill_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                        </page>
+                        <page string="Emergency Contacts" name="contacts">
+                            <field name="contact_person_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="relation"/>
+                                    <field name="phone" widget="phone"/>
+                                    <field name="email" widget="email"/>
+                                    <field name="is_primary"/>
+                                    <field name="notes"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Internal notes about this student…"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ─── Student List View ─── -->
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">student.student.list</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <list string="Students"
+                  decoration-success="state == 'graduated'"
+                  decoration-info="state == 'enrolled'"
+                  decoration-warning="state == 'suspended'"
+                  decoration-muted="not active">
+                <field name="image" widget="image" nolabel="1" width="32"
+                       options="{'size': [32, 32], 'img_class': 'o_avatar rounded-circle'}"/>
+                <field name="student_id" string="ID"/>
+                <field name="name"/>
+                <field name="university_id"/>
+                <field name="major" optional="hide"/>
+                <field name="email" optional="show"/>
+                <field name="phone" optional="show"/>
+                <field name="gpa"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'graduated'"
+                       decoration-info="state == 'enrolled'"
+                       decoration-warning="state == 'suspended'"
+                       decoration-muted="state == 'draft'"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ─── Student Kanban View ─── -->
+    <record id="view_student_kanban" model="ir.ui.view">
+        <field name="name">student.student.kanban</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="student_id"/>
+                <field name="university_id"/>
+                <field name="major"/>
+                <field name="gpa"/>
+                <field name="state"/>
+                <field name="image"/>
+                <field name="skill_ids"/>
+                <field name="active"/>
+                <templates>
+                    <t t-name="card">
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                                invisible="active"/>
+                        <div class="d-flex align-items-center mb-2">
+                            <field name="image" widget="image"
+                                   options="{'size': [40, 40], 'img_class': 'o_avatar rounded-circle me-2'}"/>
+                            <div>
+                                <strong><field name="name"/></strong>
+                                <div class="text-muted small">
+                                    <field name="student_id"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-1">
+                            <i class="fa fa-university me-1 text-muted"/>
+                            <field name="university_id"/>
+                        </div>
+                        <div class="mb-1" invisible="not major">
+                            <i class="fa fa-book me-1 text-muted"/>
+                            <field name="major"/>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="badge text-bg-primary">GPA: <field name="gpa"/></span>
+                            <field name="skill_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ─── Student Search View ─── -->
+    <record id="view_student_search" model="ir.ui.view">
+        <field name="name">student.student.search</field>
+        <field name="model">student.student</field>
+        <field name="arch" type="xml">
+            <search string="Search Students">
+                <field name="name" string="Student"/>
+                <field name="student_id" string="Student ID"/>
+                <field name="email"/>
+                <field name="university_id"/>
+                <field name="major"/>
+                <field name="skill_ids" string="Skill"/>
+                <separator/>
+                <filter string="Draft" name="state_draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter string="Enrolled" name="state_enrolled"
+                        domain="[('state', '=', 'enrolled')]"/>
+                <filter string="Graduated" name="state_graduated"
+                        domain="[('state', '=', 'graduated')]"/>
+                <filter string="Suspended" name="state_suspended"
+                        domain="[('state', '=', 'suspended')]"/>
+                <separator/>
+                <filter string="Archived" name="archived"
+                        domain="[('active', '=', False)]"/>
+                <group name="group_by">
+                    <filter string="University" name="group_university"
+                            context="{'group_by': 'university_id'}"/>
+                    <filter string="Status" name="group_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Major" name="group_major"
+                            context="{'group_by': 'major'}"/>
+                    <filter string="Gender" name="group_gender"
+                            context="{'group_by': 'gender'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ─── Student Action ─── -->
+    <record id="action_student_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">student.student</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_student_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Enroll your first student
+            </p>
+            <p>Create a student record to start managing their academic journey.</p>
+        </field>
+    </record>
+
+</odoo>

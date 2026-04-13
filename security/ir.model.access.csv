@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_student_university_user,student.university.user,model_student_university,group_student_user,1,0,0,0
+access_student_university_manager,student.university.manager,model_student_university,group_student_manager,1,1,1,1
+access_student_skill_category_user,student.skill.category.user,model_student_skill_category,group_student_user,1,0,0,0
+access_student_skill_category_manager,student.skill.category.manager,model_student_skill_category,group_student_manager,1,1,1,1
+access_student_skill_user,student.skill.user,model_student_skill,group_student_user,1,0,0,0
+access_student_skill_manager,student.skill.manager,model_student_skill,group_student_manager,1,1,1,1
+access_student_student_user,student.student.user,model_student_student,group_student_user,1,1,1,0
+access_student_student_manager,student.student.manager,model_student_student,group_student_manager,1,1,1,1
+access_student_contact_person_user,student.contact.person.user,model_student_contact_person,group_student_user,1,1,1,0
+access_student_contact_person_manager,student.contact.person.manager,model_student_contact_person,group_student_manager,1,1,1,1
